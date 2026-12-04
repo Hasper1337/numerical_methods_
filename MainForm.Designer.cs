@@ -45,6 +45,12 @@ namespace GraphPlotter
             lab62 = new GraphPlotter.Lab62Control();
             tabLab63 = new System.Windows.Forms.TabPage();
             lab63 = new GraphPlotter.Lab63Control();
+            tabLab7 = new System.Windows.Forms.TabPage();
+            lab7 = new GraphPlotter.Lab7Control();
+            tabLab81 = new System.Windows.Forms.TabPage();
+            lab81 = new GraphPlotter.Lab81Control();
+            tabLab82 = new System.Windows.Forms.TabPage();
+            lab82 = new GraphPlotter.Lab82Control();
             tabs.SuspendLayout();
             tabLab1.SuspendLayout();
             tabLab2.SuspendLayout();
@@ -54,6 +60,9 @@ namespace GraphPlotter
             tabLab61.SuspendLayout();
             tabLab62.SuspendLayout();
             tabLab63.SuspendLayout();
+            tabLab7.SuspendLayout();
+            tabLab81.SuspendLayout();
+            tabLab82.SuspendLayout();
             SuspendLayout();
             // 
             // tabs
@@ -66,6 +75,9 @@ namespace GraphPlotter
             tabs.Controls.Add(tabLab61);
             tabs.Controls.Add(tabLab62);
             tabs.Controls.Add(tabLab63);
+            tabs.Controls.Add(tabLab7);
+            tabs.Controls.Add(tabLab81);
+            tabs.Controls.Add(tabLab82);
             tabs.Dock = System.Windows.Forms.DockStyle.Fill;
             tabs.Location = new System.Drawing.Point(0, 0);
             tabs.Name = "tabs";
@@ -225,6 +237,63 @@ namespace GraphPlotter
             lab63.Size = new System.Drawing.Size(1170, 727);
             lab63.TabIndex = 0;
             // 
+            // tabLab7
+            // 
+            tabLab7.Controls.Add(lab7);
+            tabLab7.Location = new System.Drawing.Point(4, 24);
+            tabLab7.Name = "tabLab7";
+            tabLab7.Padding = new System.Windows.Forms.Padding(3);
+            tabLab7.Size = new System.Drawing.Size(1176, 733);
+            tabLab7.TabIndex = 8;
+            tabLab7.Text = "7. Интеграл";
+            tabLab7.UseVisualStyleBackColor = true;
+            // 
+            // lab7
+            // 
+            lab7.Dock = System.Windows.Forms.DockStyle.Fill;
+            lab7.Location = new System.Drawing.Point(3, 3);
+            lab7.Name = "lab7";
+            lab7.Size = new System.Drawing.Size(1170, 727);
+            lab7.TabIndex = 0;
+            // 
+            // tabLab81
+            // 
+            tabLab81.Controls.Add(lab81);
+            tabLab81.Location = new System.Drawing.Point(4, 24);
+            tabLab81.Name = "tabLab81";
+            tabLab81.Padding = new System.Windows.Forms.Padding(3);
+            tabLab81.Size = new System.Drawing.Size(1176, 733);
+            tabLab81.TabIndex = 9;
+            tabLab81.Text = "8.1 Вторая производная";
+            tabLab81.UseVisualStyleBackColor = true;
+            // 
+            // lab81
+            // 
+            lab81.Dock = System.Windows.Forms.DockStyle.Fill;
+            lab81.Location = new System.Drawing.Point(3, 3);
+            lab81.Name = "lab81";
+            lab81.Size = new System.Drawing.Size(1170, 727);
+            lab81.TabIndex = 0;
+            // 
+            // tabLab82
+            // 
+            tabLab82.Controls.Add(lab82);
+            tabLab82.Location = new System.Drawing.Point(4, 24);
+            tabLab82.Name = "tabLab82";
+            tabLab82.Padding = new System.Windows.Forms.Padding(3);
+            tabLab82.Size = new System.Drawing.Size(1176, 733);
+            tabLab82.TabIndex = 10;
+            tabLab82.Text = "8.2 ОДУ (Эйлер)";
+            tabLab82.UseVisualStyleBackColor = true;
+            // 
+            // lab82
+            // 
+            lab82.Dock = System.Windows.Forms.DockStyle.Fill;
+            lab82.Location = new System.Drawing.Point(3, 3);
+            lab82.Name = "lab82";
+            lab82.Size = new System.Drawing.Size(1170, 727);
+            lab82.TabIndex = 0;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -234,7 +303,7 @@ namespace GraphPlotter
             MinimumSize = new System.Drawing.Size(900, 500);
             Name = "MainForm";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            Text = "Лабораторные работы: визуализация, уравнения, экстремум, линейная алгебра, аппроксимация";
+            Text = "Лабораторные работы 1–8: визуализация, уравнения, экстремум, ЛА, аппроксимация, интегралы, производные, ОДУ";
             tabs.ResumeLayout(false);
             tabLab1.ResumeLayout(false);
             tabLab2.ResumeLayout(false);
@@ -244,6 +313,9 @@ namespace GraphPlotter
             tabLab61.ResumeLayout(false);
             tabLab62.ResumeLayout(false);
             tabLab63.ResumeLayout(false);
+            tabLab7.ResumeLayout(false);
+            tabLab81.ResumeLayout(false);
+            tabLab82.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -266,5 +338,11 @@ namespace GraphPlotter
         private Lab61Control lab61;
         private Lab62Control lab62;
         private Lab63Control lab63;
+        private System.Windows.Forms.TabPage tabLab7;
+        private System.Windows.Forms.TabPage tabLab81;
+        private System.Windows.Forms.TabPage tabLab82;
+        private Lab7Control lab7;
+        private Lab81Control lab81;
+        private Lab82Control lab82;
     }
 }

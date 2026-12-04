@@ -3,7 +3,7 @@ using System.Text;
 namespace GraphPlotter;
 
 /// <summary>
-/// Численные методы лабораторных работ 2–6. Всё написано вручную, без математических
+/// Численные методы лабораторных работ 2–8. Всё написано вручную, без математических
 /// библиотек; из стандартной библиотеки используются только элементарные функции Math.*.
 /// </summary>
 static class Methods
@@ -326,5 +326,84 @@ static class Methods
             x[i] = sum / a[i, i];
         }
         return x;
+    }
+
+    // =====================================================================
+    // Лаб. 7. Определённый интеграл методом левых прямоугольников с удвоением N.
+    // =====================================================================
+    public static double LeftRectangles(Func<double, double> f, double a, double b, int n)
+    {
+        double h = (b - a) / n, sum = 0;
+        for (int i = 0; i < n; i++) sum += f(a + i * h);
+        return sum * h;
+    }
+
+    public static List<(int Iteration, int N, double Value, double? Error)> LeftRectanglesAdaptive(
+        Func<double, double> f, double a, double b, int n0, double eps,
+        out double result, out double error, out int finalN, out int iterations)
+    {
+        int n = n0;
+        iterations = 0;
+        double previous = LeftRectangles(f, a, b, n);
+        if (!double.IsFinite(previous))
+            throw new ArgumentException("Функция не определена на отрезке интегрирования.");
+
+        var rows = new List<(int Iteration, int N, double Value, double? Error)>
+        {
+            (0, n, previous, null)
+        };
+
+        double current = previous;
+        error = double.NaN;
+        do
+        {
+            if (n > 10_000_000)
+                throw new InvalidOperationException("Достигнут предел числа разбиений (20 000 000).");
+            n *= 2;
+            current = LeftRectangles(f, a, b, n);
+            if (!double.IsFinite(current))
+                throw new ArgumentException("Функция не определена на отрезке интегрирования.");
+            error = Math.Abs(current - previous);
+            iterations++;
+            rows.Add((iterations, n, current, error));
+            previous = current;
+        } while (error >= eps && iterations < 30);
+
+        result = current;
+        finalN = n;
+        return rows;
+    }
+
+    // =====================================================================
+    // Лаб. 8 (задание 2). Вторая производная формулами 2-го и 4-го порядка.
+    // =====================================================================
+    public static double SecondDerivative2ndOrder(Func<double, double> f, double x, double h) =>
+        (f(x + h) - 2.0 * f(x) + f(x - h)) / (h * h);
+
+    public static double SecondDerivative4thOrder(Func<double, double> f, double x, double h) =>
+        (-f(x + 2.0 * h) + 16.0 * f(x + h) - 30.0 * f(x) + 16.0 * f(x - h) - f(x - 2.0 * h)) / (12.0 * h * h);
+
+    // =====================================================================
+    // Лаб. 8 (ОДУ). Явный метод Эйлера на отрезке [x0, xEnd].
+    // =====================================================================
+    public static List<(int Index, double X, double Y, double Dy)> EulerOde(
+        Func<double, double, double> rhs, double x0, double y0, double xEnd, double h,
+        out double actualH, out int steps, out double yEnd)
+    {
+        int n = (int)Math.Ceiling((xEnd - x0) / h);
+        actualH = (xEnd - x0) / n;
+        steps = n;
+        double x = x0, y = y0;
+        var rows = new List<(int Index, double X, double Y, double Dy)>(n + 1);
+        for (int i = 0; i <= n; i++)
+        {
+            double dy = rhs(x, y);
+            rows.Add((i, x, y, dy));
+            if (i == n) break;
+            y += actualH * dy;
+            x = x0 + (i + 1) * actualH;
+        }
+        yEnd = y;
+        return rows;
     }
 }
